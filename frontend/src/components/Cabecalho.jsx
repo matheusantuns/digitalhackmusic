@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import logo from '../assets/musica.png' // ← Importação da logo
 
 const Cabecalho = () => {
   const [menuAberto, setMenuAberto] = useState(false)
@@ -10,8 +11,8 @@ const Cabecalho = () => {
     const handleScroll = () => {
       setScrollTop(window.scrollY)
       
-      // Determinar seção ativa
-      const sections = ['hero', 'sobre', 'planos', 'faq', 'contato']
+      // Determinar seção ativa - AGORA COM "AGENDAMENTO"
+      const sections = ['hero', 'sobre', 'planos', 'faq', 'agendamento']
       const current = sections.find(section => {
         const element = document.getElementById(section)
         if (element) {
@@ -62,12 +63,12 @@ const Cabecalho = () => {
     ? "fixed top-0 left-0 right-0 z-50 bg-black/98 backdrop-blur-xl border-b border-purple-900/40 shadow-2xl shadow-black/50 transform-gpu"
     : "fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-lg border-b border-purple-900/30 transform-gpu"
 
-  // Itens do menu
+  // Itens do menu - AGORA COM "AGENDAMENTO" EM VEZ DE "CONTATO"
   const menuItems = [
     { id: 'sobre', label: 'Sobre', icon: 'bx-info-circle' },
     { id: 'planos', label: 'Planos', icon: 'bx-rocket' },
     { id: 'faq', label: 'FAQ', icon: 'bx-help-circle' },
-    { id: 'contato', label: 'Contato', icon: 'bx-envelope' }
+    { id: 'agendamento', label: 'Agendamento', icon: 'bx-calendar-check' }
   ]
 
   const scrollParaSecao = (id) => {
@@ -87,11 +88,17 @@ const Cabecalho = () => {
     <header className={headerClass}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
-          {/* Logo com efeito hover */}
+          {/* Logo sem quadrado ao redor */}
           <div className="flex items-center space-x-2 sm:space-x-3 group cursor-pointer" onClick={() => scrollParaSecao('hero')}>
             <div className="relative">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 bg-gradient-to-r from-purple-600 to-blue-500 rounded-xl flex items-center justify-center shadow-lg shadow-purple-900/30 group-hover:shadow-purple-900/50 transition-all duration-300 group-hover:scale-110">
-                <i className="bx bx-music text-xl sm:text-2xl text-white"></i>
+              {/* Container da logo sem fundo, bordas ou sombras */}
+              <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 transition-all duration-300 group-hover:scale-110">
+                {/* Logo com tamanho aumentado e sem container */}
+                <img 
+                  src={logo} 
+                  alt="Digital Hack Music Logo" 
+                  className="w-full h-full object-contain" 
+                />
               </div>
               {/* Ponto de notificação */}
               <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse border border-white"></div>
@@ -130,7 +137,7 @@ const Cabecalho = () => {
             {/* Separador */}
             <div className="w-px h-6 bg-gray-700 mx-2"></div>
             
-            {/* CTA WhatsApp */}
+            {/* CTA WhatsApp - SEM BADGE VERMELHA */}
             <button
               onClick={abrirWhatsApp}
               className="relative bg-gradient-to-r from-green-600 to-emerald-500 text-white px-5 py-2.5 rounded-xl font-semibold hover:shadow-2xl hover:shadow-green-900/30 transition-all duration-300 hover:scale-105 active:scale-95 group overflow-hidden ml-2"
@@ -144,10 +151,7 @@ const Cabecalho = () => {
                 <i className="bx bx-chevron-right text-sm opacity-0 group-hover:opacity-100 transform group-hover:translate-x-1 transition-all duration-300"></i>
               </div>
               
-              {/* Badge de notificação */}
-              <div className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-xs font-bold border-2 border-black">
-                3
-              </div>
+              {/* BADGE VERMELHA REMOVIDA */}
             </button>
           </nav>
 
@@ -212,7 +216,7 @@ const Cabecalho = () => {
                 </button>
               ))}
               
-              {/* WhatsApp Mobile */}
+              {/* WhatsApp Mobile - MANTIDO IGUAL */}
               <button
                 onClick={() => {
                   abrirWhatsApp()
@@ -227,7 +231,7 @@ const Cabecalho = () => {
                 <i className="bx bx-chevron-right text-xl"></i>
               </button>
               
-              {/* Informações de contato */}
+              {/* Informações de contato atualizadas */}
               <div className="p-4 bg-gray-900/50 rounded-xl border border-gray-800 mt-4">
                 <div className="text-sm text-gray-400 space-y-2">
                   <div className="flex items-center">

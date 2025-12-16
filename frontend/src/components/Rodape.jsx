@@ -1,4 +1,5 @@
 import React from 'react'
+import logo from '../assets/logo.png' // ← Importação da logo
 
 const Rodape = () => {
   const abrirWhatsApp = () => {
@@ -11,11 +12,16 @@ const Rodape = () => {
     <footer className="bg-black border-t border-gray-800 py-8 sm:py-10 md:py-12 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-10 md:mb-12">
-          {/* Logo e Slogan */}
+          {/* Logo e Slogan - AGORA COM LOGO */}
           <div className="xs:col-span-2 md:col-span-1">
             <div className="flex items-center mb-4 sm:mb-6">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-purple-600 to-blue-500 rounded-lg sm:rounded-xl flex items-center justify-center mr-3 flex-shrink-0">
-                <i className="bx bx-music text-xl sm:text-2xl text-white"></i>
+              <div className="w-10 h-10 sm:w-12 sm:h-12 mr-3 flex-shrink-0">
+                {/* Logo no lugar do ícone de música */}
+                <img 
+                  src={logo} 
+                  alt="Digital Hack Music Logo" 
+                  className="w-full h-full object-contain" 
+                />
               </div>
               <div>
                 <div className="text-xl sm:text-2xl font-bold gradient-text">Digital Hack Music</div>
@@ -28,7 +34,7 @@ const Rodape = () => {
             </p>
           </div>
 
-          {/* Links Rápidos */}
+          {/* Links Rápidos - ATUALIZADO PARA AGENDAMENTO */}
           <div>
             <h4 className="text-lg sm:text-xl font-bold mb-4 sm:mb-6">Links Rápidos</h4>
             <ul className="space-y-2 sm:space-y-3">
@@ -43,8 +49,8 @@ const Rodape = () => {
                 </a>
               </li>
               <li>
-                <a href="#contato" className="text-gray-400 hover:text-white transition-colors duration-300 text-sm sm:text-base">
-                  Fale Conosco
+                <a href="#agendamento" className="text-gray-400 hover:text-white transition-colors duration-300 text-sm sm:text-base">
+                  Agendamento
                 </a>
               </li>
             </ul>
